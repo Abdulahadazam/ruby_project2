@@ -1,0 +1,56 @@
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 0; }
+  .container { max-width: 1000px; margin: 40px auto; padding: 20px; display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .card { background: white; border-radius: 8px; padding: 20px; width: 420px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  h1 { text-align: center; margin-bottom: 18px; }
+  label { display: block; margin-top: 8px; font-size: 0.95rem; color: #333; }
+  input[type="email"], input[type="password"] { width: 100%; padding: 8px 10px; margin-top: 6px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+  .submit { background: #007bff; color: #fff; padding: 10px 14px; border: 0; border-radius: 4px; margin-top: 12px; cursor: pointer; width: 100%; }
+  .submit:hover { background: #005ecb; }
+  .muted { font-size: 0.9rem; color: #666;  margin-top: 10px; }
+  .links { text-align: center; margin-top: 10px; font-size: 0.9rem; }
+</style>
+
+<h1>Welcome — please log in or sign up</h1>
+
+<div class="container">
+  <!-- LOGIN -->
+  <div class="card">
+    <h2>Login</h2>
+
+    <%= form_tag user_session_path, method: :post do %>
+      <label for="login_email">Email</label>
+      <%= email_field_tag 'user[email]', nil, id: 'login_email', required: true %>
+
+      <label for="login_password">Password</label>
+      <%= password_field_tag 'user[password]', nil, id: 'login_password', required: true %>
+
+      <%= submit_tag "Log in", class: "submit" %>
+    <% end %>
+
+    <div class="links">
+      <%= link_to "Forgot your password?", new_user_password_path %>
+    </div>
+  </div>
+
+  <!-- SIGN UP -->
+  <div class="card">
+    <h2>Sign up</h2>
+
+    <%= form_tag user_registration_path, method: :post do %>
+      <label for="signup_email">Email</label>
+      <%= email_field_tag 'user[email]', nil, id: 'signup_email', required: true %>
+
+      <label for="signup_password">Password</label>
+      <%= password_field_tag 'user[password]', nil, id: 'signup_password', required: true %>
+
+      <label for="signup_password_confirmation">Confirm password</label>
+      <%= password_field_tag 'user[password_confirmation]', nil, id: 'signup_password_confirmation', required: true %>
+
+      <%= submit_tag "Sign up", class: "submit" %>
+    <% end %>
+
+    <div class="muted">After signing up you'll be redirected to Products.</div>
+  </div>
+</div>
+

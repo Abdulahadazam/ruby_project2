@@ -1,0 +1,88 @@
+# <h1>Products</h1>
+
+# <p>
+#   Logged in as <%= current_user.email %> | 
+#   <%= link_to "Logout", destroy_user_session_path, method: :delete %>
+# </p>
+
+# <div style="margin: 20px 0;">
+#   <%= link_to "New Product", new_product_path, class: "btn" %> |
+#   <%= link_to "Edit First Product", edit_product_path(Product.first), class: "btn" if Product.any? %> |
+#   <%= link_to "Delete First Product", product_path(Product.first), 
+#       method: :delete, data: { confirm: "Are you sure?" }, class: "btn" if Product.any? %>
+# </div>
+
+# <div class="products-container">
+#   <% @products.each do |product| %>
+#     <div class="product-card">
+#       <img src="<%= product.image_url %>" alt="<%= product.name %>" class="product-img">
+#       <h2><%= product.name %></h2>
+#       <p>$<%= product.price %></p>
+#       <button class="order-btn">Order now</button>
+#     </div>
+#   <% end %>
+# </div>
+
+# <style>
+#   body {
+#     font-family: Arial, sans-serif;
+#     background: #f4f4f9;
+#     margin: 0;
+#     padding: 0;
+#   }
+
+#   h1 {
+#     text-align: center;
+#     margin-top: 20px;
+#   }
+
+#   .products-container {
+#     display: flex;
+#     justify-content: center;
+#     flex-wrap: wrap;
+#     gap: 20px;
+#     padding: 20px;
+#   }
+
+#   .product-card {
+#     background: white;
+#     border-radius: 8px;
+#     box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+#     padding: 15px;
+#     width: 220px;
+#     text-align: center;
+#   }
+
+#   .product-img {
+#     width: 100%;
+#     height: 150px;
+#     object-fit: cover;
+#     border-radius: 6px;
+#   }
+
+#   .order-btn {
+#     background: #007bff;
+#     border: none;
+#     color: white;
+#     padding: 8px 12px;
+#     border-radius: 5px;
+#     cursor: pointer;
+#   }
+
+#   .order-btn:hover {
+#     background: #0056b3;
+#   }
+
+#   .btn {
+#     background: #28a745;
+#     color: white;
+#     padding: 6px 12px;
+#     border-radius: 4px;
+#     text-decoration: none;
+#     margin-right: 10px;
+#   }
+
+#   .btn:hover {
+#     background: #218838;
+#   }
+# </style>

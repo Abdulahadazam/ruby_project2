@@ -1,0 +1,112 @@
+<h1>Products</h1>
+
+<div style="text-align: right; margin: 10px 20px;">
+  Logged in as <%= current_user.email %>
+  <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "logout-btn" %>
+</div>
+
+<div class="products-container">
+  <% @products.each do |product| %>
+    <div class="product-card">
+      <img src="<%= product.image_url %>" alt="<%= product.name %>" class="product-img">
+      <h2><%= product.name %></h2>
+      <p>$<%= product.price %></p>
+      <button class="order-btn">Order now</button>
+      <div class="crud-links">
+        <%= link_to "Edit", edit_product_path(product), class: "btn" %>
+        <%= link_to "Delete", product_path(product), method: :delete, data: { confirm: "Are you sure?" }, class: "btn danger" %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div style="text-align:center; margin:20px;">
+  <%= link_to "New Product", new_product_path, class: "btn success" %>
+</div>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  .products-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 15px;
+    width: 220px;
+    text-align: center;
+  }
+
+  .product-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .order-btn {
+    background: #007bff;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .order-btn:hover {
+    background: #0056b3;
+  }
+
+  .btn {
+    background: #28a745;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    margin: 5px 2px;
+  }
+
+  .btn.danger {
+    background: #dc3545;
+  }
+
+  .btn.success {
+    background: #17a2b8;
+  }
+
+  .btn:hover {
+    opacity: 0.9;
+  }
+
+  .logout-btn {
+    background: #dc3545;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .logout-btn:hover {
+    background: #a71d2a;
+  }
+</style>
